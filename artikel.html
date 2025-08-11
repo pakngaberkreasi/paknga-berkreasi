@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title id="page-title">Artikel - Paknga Berkreasi</title>
+  <meta name="description" id="meta-desc" content="">
+  <meta name="keywords" id="meta-key" content="">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json" id="ld-json"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1><a href="index.html">Paknga Berkreasi</a></h1>
+    </div>
+  </header>
+
+  <nav class="site-nav container" aria-label="Main navigation">
+    <a href="index.html">Beranda</a>
+    <a href="index.html#tutorials">Tutorial</a>
+    <a href="index.html#inspirasi">Inspirasi</a>
+    <a href="about.html">Tentang</a>
+    <a href="kontak.html">Kontak</a>
+  </nav>
+
+  <main class="container">
+    <div class="ads ads-top" aria-hidden="true">
+      <div class="ads-placeholder">Slot Iklan AdSense</div>
+    </div>
+
+    <article id="article" class="article-full" itemscope itemtype="https://schema.org/Article">
+      <!-- content injected by JS -->
+    </article>
+
+    <div class="ads ads-bottom" aria-hidden="true">
+      <div class="ads-placeholder">Slot Iklan AdSense</div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2025 Paknga Berkreasi</p>
+    </div>
+  </footer>
+
+  <script src="articles.js"></script>
+  <script>
+  // Read id from URL
+  const params = new URLSearchParams(location.search);
+  const id = params.get('id') ? parseInt(params.get('id')) : null;
+  const article = articles.find(x => x.id === id);
+
+  if (!article) {
+    document.getElementById('article').innerHTML = '<h2>Artikel tidak ditemukan</h2><p>Pastikan link benar.</p>';
+    document.title = 'Artikel tidak ditemukan - Paknga Berkreasi';
+  } else {
+    // set meta tags
+    document.getElementById('page-title').innerText = article.title + ' - Paknga Berkreasi';
+    document.getElementById('meta-desc').setAttribute('content', article.excerpt);
+    document.getElementById('meta-key').setAttribute('content', article.keywords || 'paknga, berkreasi');
+
+    // render content with structured data
+    const el = document.getElementById('article');
+    el.setAttribute('itemprop','articleBody');
+    el.innerHTML = `
+      <header class="article-header">
+        <h1 itemprop="headline">${article.title}</h1>
+        <p class="meta">Oleh <span itemprop="author">${article.author}</span> — <time datetime="${article.published}" itemprop="datePublished">${article.publishedReadable}</time></p>
+        <figure><img src="${article.image}" alt="${article.title}" itemprop="image"></figure>
+      </header>
+      <section class="article-content">${article.content}</section>
+    `;
+
+    // JSON-LD
+    const ld = {
+      "@context":"https://schema.org",
+      "@type":"Article",
+      "headline": article.title,
+      "image": [article.image],
+      "author": {"@type":"Person","name": article.author},
+      "datePublished": article.published,
+      "publisher": {"@type":"Organization","name":"Paknga Berkreasi"}
+    };
+    document.getElementById('ld-json').textContent = JSON.stringify(ld);
+  }
+  </script>
+</body>
+</html>

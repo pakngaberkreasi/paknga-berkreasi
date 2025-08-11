@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Paknga Berkreasi - Ide Kreatif, Tutorial & Inspirasi</title>
+  <meta name="description" content="Paknga Berkreasi: kumpulan ide kreatif, tutorial DIY, desain, dan inspirasi untuk kreativitas tanpa batas.">
+  <meta name="keywords" content="paknga, berkreasi, tutorial, kerajinan, desain, ide kreatif">
+  <meta name="author" content="Paknga Berkreasi">
+  <link rel="canonical" href="https://paknga-berkreasi.example/">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"WebSite",
+    "name":"Paknga Berkreasi",
+    "url":"https://paknga-berkreasi.example/",
+    "potentialAction":{
+      "@type":"SearchAction",
+      "target":"https://paknga-berkreasi.example/?s={search_term_string}",
+      "query-input":"required name=search_term_string"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1><a href="index.html">Paknga Berkreasi</a></h1>
+      <p class="tagline">Kreatif. Praktis. Mudah.</p>
+    </div>
+  </header>
+
+  <nav class="site-nav container" aria-label="Main navigation">
+    <a href="index.html">Beranda</a>
+    <a href="index.html#tutorials">Tutorial</a>
+    <a href="index.html#inspirasi">Inspirasi</a>
+    <a href="about.html">Tentang</a>
+    <a href="kontak.html">Kontak</a>
+  </nav>
+
+  <main class="container">
+    <section class="hero">
+      <h2>Ide, tutorial dan inspirasi untuk kreativitas</h2>
+      <p>Artikel baru dipublikasi secara berkala. Klik salah satu artikel untuk membaca.</p>
+    </section>
+
+    <div class="ads ads-top" aria-hidden="true">
+      <div class="ads-placeholder">Slot Iklan AdSense (Leaderboard)</div>
+    </div>
+
+    <section id="articles" class="article-list" aria-label="Daftar artikel">
+      <!-- article cards injected by script -->
+    </section>
+
+    <div class="ads ads-middle" aria-hidden="true">
+      <div class="ads-placeholder">Slot Iklan AdSense (In-content)</div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2025 Paknga Berkreasi — Semua hak dilindungi.</p>
+    </div>
+  </footer>
+
+  <script src="articles.js"></script>
+  <script>
+  // render article cards (SEO-friendly markup for each card)
+  const list = document.getElementById('articles');
+  articles.forEach(a => {
+    const card = document.createElement('article');
+    card.className = 'article-card';
+    card.innerHTML = `
+      <a href="artikel.html?id=${a.id}" class="card-link" aria-label="${a.title}">
+        <figure class="card-figure" role="img" aria-label="${a.title}">
+          <img src="${a.image}" alt="${a.title}">
+        </figure>
+        <div class="card-body">
+          <h3>${a.title}</h3>
+          <p class="excerpt">${a.excerpt}</p>
+          <time datetime="${a.published}">${a.publishedReadable}</time>
+        </div>
+      </a>
+    `;
+    list.appendChild(card);
+  });
+  </script>
+</body>
+</html>
